@@ -48,6 +48,7 @@ function getErrorMessage(error, fallback) {
 }
 
 export function FinanceProvider({ children }) {
+
   // ========================================
   // AUTHENTICATION STATE
   // ========================================
@@ -60,6 +61,7 @@ export function FinanceProvider({ children }) {
 
   const isLoggedIn = Boolean(token);
 
+
   // ========================================
   // APPLICATION DATA
   // ========================================
@@ -68,6 +70,45 @@ export function FinanceProvider({ children }) {
   const [goals, setGoals] = useState([]);
   const [budgets, setBudgets] = useState([]);
   const [rewards, setRewards] = useState(EMPTY_REWARDS);
+
+
+  // ========================================
+  // CURRENCY SETTINGS
+  // ========================================
+
+  const [currency, setCurrency] = useState(() => {
+    try {
+      const savedSettings = JSON.parse(
+        localStorage.getItem("finstack_settings") || "{}"
+      );
+
+      return savedSettings.currency || "INR";
+    } catch (error) {
+      console.error("Could not load currency:", error);
+      return "INR";
+    }
+  });
+
+  const updateCurrency = (newCurrency) => {
+    setCurrency(newCurrency);
+
+    try {
+      const savedSettings = JSON.parse(
+        localStorage.getItem("finstack_settings") || "{}"
+      );
+
+      localStorage.setItem(
+        "finstack_settings",
+        JSON.stringify({
+          ...savedSettings,
+          currency: newCurrency,
+        })
+      );
+    } catch (error) {
+      console.error("Could not save currency:", error);
+    }
+  };
+
 
   // ========================================
   // SAVE USER SESSION
@@ -94,6 +135,7 @@ export function FinanceProvider({ children }) {
     }
   }, [user]);
 
+
   // ========================================
   // FETCH TRANSACTIONS
   // ========================================
@@ -118,6 +160,7 @@ export function FinanceProvider({ children }) {
       throw error;
     }
   }, []);
+
 
   // ========================================
   // FETCH BUDGETS
@@ -144,6 +187,7 @@ export function FinanceProvider({ children }) {
     }
   }, []);
 
+
   // ========================================
   // FETCH GOALS
   // ========================================
@@ -168,6 +212,7 @@ export function FinanceProvider({ children }) {
       throw error;
     }
   }, []);
+
 
   // ========================================
   // FETCH REWARDS
@@ -199,6 +244,7 @@ export function FinanceProvider({ children }) {
       throw error;
     }
   }, []);
+
 
   // ========================================
   // RELOAD SAVED DATA AFTER LOGIN / REFRESH
@@ -250,6 +296,7 @@ export function FinanceProvider({ children }) {
     fetchRewards,
   ]);
 
+
   // ========================================
   // SIGN UP
   // ========================================
@@ -265,6 +312,7 @@ export function FinanceProvider({ children }) {
       );
     }
   };
+
 
   // ========================================
   // LOGIN
@@ -305,6 +353,7 @@ export function FinanceProvider({ children }) {
     }
   };
 
+
   // ========================================
   // LOGOUT
   // ========================================
@@ -321,7 +370,10 @@ export function FinanceProvider({ children }) {
     setBudgets([]);
     setGoals([]);
     setRewards(EMPTY_REWARDS);
+
+    // Currency preference is intentionally preserved.
   };
+
 
   // ========================================
   // UPDATE PROFILE
@@ -333,11 +385,11 @@ export function FinanceProvider({ children }) {
       ...profileData,
     };
 
-    // Preserve the existing localStorage-based profile editing.
     setUser(updatedUser);
 
     return updatedUser;
   };
+
 
   // ========================================
   // TRANSACTION CRUD
@@ -401,6 +453,7 @@ export function FinanceProvider({ children }) {
       );
     }
   };
+
 
   // ========================================
   // GOAL CRUD
@@ -466,6 +519,7 @@ export function FinanceProvider({ children }) {
     }
   };
 
+
   // ========================================
   // BUDGET CRUD
   // ========================================
@@ -529,6 +583,7 @@ export function FinanceProvider({ children }) {
     }
   };
 
+
   // ========================================
   // DERIVED TRANSACTION TOTALS
   // ========================================
@@ -558,6 +613,7 @@ export function FinanceProvider({ children }) {
     };
   }, [transactions]);
 
+
   // ========================================
   // SPENDING BY CATEGORY
   // ========================================
@@ -576,6 +632,7 @@ export function FinanceProvider({ children }) {
       }, {});
   }, [transactions]);
 
+
   // ========================================
   // PROVIDER
   // ========================================
@@ -584,6 +641,10 @@ export function FinanceProvider({ children }) {
     user,
     token,
     isLoggedIn,
+
+    // Currency
+    currency,
+    updateCurrency,
 
     signupUser,
     loginUser,

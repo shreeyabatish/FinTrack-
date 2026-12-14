@@ -1,0 +1,285 @@
+
+/* ========================================
+   FINTRACK - TRANSACTION DETAILS
+======================================== */
+
+.transaction-detail-page {
+  width: 100%;
+  max-width: 1000px;
+  min-height: calc(100vh - 80px);
+  margin: 0 auto;
+  padding: 34px 36px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+/* HEADER */
+
+.detail-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 15px;
+}
+
+.detail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.detail-back-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+/* MAIN CARD */
+
+.transaction-detail-card {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--card-shadow);
+}
+
+/* CARD TOP SECTION */
+
+.detail-card-top {
+  padding: 30px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.detail-eyebrow {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.detail-title-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.detail-category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-secondary);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.detail-title-row h1 {
+  margin: 0 0 5px;
+  color: var(--text-primary);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.detail-title-row p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.detail-amount-box {
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+  background: var(--bg-secondary);
+}
+
+.detail-amount-box span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.detail-amount-box h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-amount-box .income {
+  color: var(--income);
+}
+
+.detail-amount-box .expense {
+  color: var(--expense);
+}
+
+/* TRANSACTION INFORMATION */
+
+.detail-information {
+  padding: 28px 30px;
+}
+
+.detail-section-title {
+  margin: 0 0 20px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.detail-info-item {
+  padding: 17px;
+  border: 1px solid var(--border-color);
+  border-radius: 11px;
+  background: var(--bg-secondary);
+  min-width: 0;
+}
+
+.detail-info-item span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.detail-info-item strong {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.detail-type-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.detail-type-badge.income {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--income);
+}
+
+.detail-type-badge.expense {
+  background: rgba(251, 113, 133, 0.12);
+  color: var(--expense);
+}
+
+/* ACTIONS */
+
+.detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 30px;
+  border-top: 1px solid var(--border-color);
+}
+
+.detail-delete-btn {
+  padding: 11px 18px;
+  border: 1px solid rgba(251, 113, 133, 0.25);
+  border-radius: 9px;
+  background: rgba(251, 113, 133, 0.1);
+  color: var(--expense);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.detail-delete-btn:hover {
+  background: var(--expense);
+  color: #111820;
+}
+
+.detail-delete-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* NOT FOUND */
+
+.transaction-not-found {
+  max-width: 500px;
+  margin: 70px auto;
+  padding: 35px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.transaction-not-found h2 {
+  margin: 0 0 10px;
+  color: var(--text-primary);
+  font-size: 21px;
+}
+
+.transaction-not-found p {
+  margin: 0 0 22px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .transaction-detail-page {
+    padding: 22px 16px;
+  }
+
+  .detail-card-top,
+  .detail-information {
+    padding: 22px 18px;
+  }
+
+  .detail-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-title-row h1 {
+    font-size: 19px;
+  }
+
+  .detail-amount-box h2 {
+    font-size: 26px;
+  }
+
+  .detail-actions {
+    padding: 18px;
+  }
+}

@@ -1,5 +1,6 @@
+
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import "../styles/Sidebar.css";
 import { useFinance } from "../context/FinanceContext.jsx";
 
@@ -11,51 +12,91 @@ function Sidebar() {
 
   return (
     <aside className="sidebar">
+
+      {/* Logo */}
       <div className="sidebar-logo">
         <div className="logo-icon">F</div>
         <h2>FinTrack</h2>
       </div>
 
+      {/* Navigation */}
       <nav className="sidebar-nav">
-        <Link to="/" className="sidebar-item">
+
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `sidebar-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>⌂</span>
           Dashboard
-        </Link>
+        </NavLink>
 
-        <Link to="/transactions" className="sidebar-item">
+        <NavLink
+          to="/transactions"
+          className={({ isActive }) =>
+            `sidebar-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>↔</span>
           Transactions
-        </Link>
+        </NavLink>
 
-        <Link to="/budgets" className="sidebar-item">
+        <NavLink
+          to="/budgets"
+          className={({ isActive }) =>
+            `sidebar-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>◎</span>
           Budgets
-        </Link>
+        </NavLink>
 
-        <Link to="/analytics" className="sidebar-item">
+        <NavLink
+          to="/analytics"
+          className={({ isActive }) =>
+            `sidebar-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>▣</span>
           Analytics
-        </Link>
+        </NavLink>
 
-        <Link to="/goals" className="sidebar-item">
+        <NavLink
+          to="/goals"
+          className={({ isActive }) =>
+            `sidebar-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>◉</span>
           Goals
-        </Link>
+        </NavLink>
 
-        <Link to="/settings" className="sidebar-item">
+        <NavLink
+          to="/settings"
+          className={({ isActive }) =>
+            `sidebar-item ${isActive ? "active" : ""}`
+          }
+        >
           <span>⚙</span>
           Settings
-        </Link>
+        </NavLink>
+
       </nav>
 
+      {/* User Profile */}
       <div className="sidebar-user">
-        <div className="user-avatar">{avatarLetter}</div>
+        <div className="user-avatar">
+          {avatarLetter}
+        </div>
 
         <div>
           <strong>{displayName}</strong>
           <small>Personal Account</small>
         </div>
       </div>
+
     </aside>
   );
 }

@@ -1,6 +1,14 @@
+
 function BudgetCard({ category, spent, budget }) {
-  const percent = budget > 0 ? Math.round((spent / budget) * 100) : 0;
-  const remaining = budget - spent;
+  const safeSpent = Number(spent) || 0;
+  const safeBudget = Number(budget) || 0;
+
+  const percent =
+    safeBudget > 0
+      ? Math.round((safeSpent / safeBudget) * 100)
+      : 0;
+
+  const remaining = safeBudget - safeSpent;
 
   // Status logic
   let status = "On track";
@@ -14,45 +22,79 @@ function BudgetCard({ category, spent, budget }) {
     statusClass = "warning";
   }
 
-  const displayPercent = Math.min(percent, 100);
+  const displayPercent = Math.min(Math.max(percent, 0), 100);
 
-  // Icon logic (extendable)
+  // Category icon logic
   const getIcon = (cat) => {
-    switch (cat) {
-      case "Food": return "🍽️";
-      case "Travel": return "✈️";
-      case "Shopping": return "🛍️";
-      default: return "💰";
+    switch (String(cat || "").trim().toLowerCase()) {
+      case "food":
+      case "groceries":
+        return "🍽️";
+
+      case "travel":
+      case "transport":
+        return "✈️";
+
+      case "shopping":
+        return "🛍️";
+
+      case "health":
+      case "medical":
+        return "🏥";
+
+      case "education":
+        return "📚";
+
+      case "entertainment":
+        return "🎬";
+
+      case "bills":
+        return "🧾";
+
+      case "rent":
+        return "🏠";
+
+      default:
+        return "💰";
     }
   };
 
+  const formatCurrency = (value) =>
+    value.toLocaleString("en-IN", {
+      maximumFractionDigits: 2,
+    });
+
   return (
     <div className="budget-card">
-      {/* Header */}
       <div className="budget-card-header">
         <div className="budget-category">
-          <div className="budget-icon">{getIcon(category)}</div>
+          <div className="budget-icon">
+            {getIcon(category)}
+          </div>
+
           <div>
-            <h3>{category}</h3>
+            <h3>{category || "Uncategorized"}</h3>
             <span>Monthly budget</span>
           </div>
         </div>
-        <span className={`budget-status ${statusClass}`}>{status}</span>
+
+        <span className={`budget-status ${statusClass}`}>
+          {status}
+        </span>
       </div>
 
-      {/* Amounts */}
       <div className="budget-amount">
         <div>
           <span className="spent-label">Spent</span>
-          <strong>₹{spent.toLocaleString("en-IN")}</strong>
+          <strong>₹{formatCurrency(safeSpent)}</strong>
         </div>
+
         <div className="budget-total">
           <span>of</span>
-          <strong>₹{budget.toLocaleString("en-IN")}</strong>
+          <strong>₹{formatCurrency(safeBudget)}</strong>
         </div>
       </div>
 
-      {/* Progress Bar */}
       <div className="budget-progress">
         <div
           className={`budget-progress-fill ${statusClass}`}
@@ -60,13 +102,13 @@ function BudgetCard({ category, spent, budget }) {
         />
       </div>
 
-      {/* Footer */}
       <div className="budget-footer">
         <span>{percent}% used</span>
+
         <span className={remaining < 0 ? "over-budget" : ""}>
           {remaining >= 0
-            ? `₹${remaining.toLocaleString("en-IN")} remaining`
-            : `₹${Math.abs(remaining).toLocaleString("en-IN")} over`}
+            ? `₹${formatCurrency(remaining)} remaining`
+            : `₹${formatCurrency(Math.abs(remaining))} over`}
         </span>
       </div>
     </div>
