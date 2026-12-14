@@ -1,36 +1,58 @@
-/* =========================
-   GLOBAL RESET
-========================= */
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* =====================================
+   FINTRACK - GLOBAL STYLES
+===================================== */
 
+/* Global layout */
 html,
 body,
 #root {
   min-height: 100%;
+  width: 100%;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: linear-gradient(135deg, #1e1b2e, #2a2f4f); /* dark gradient applied globally */
-  color: #eceef0; /* light text for readability */
+  background: var(--bg-primary);
+  color: var(--text-primary);
   overflow-x: hidden;
 }
 
-/* Remove default button/input styling differences */
+/* Images */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Form elements */
 button,
 input,
 select,
 textarea {
-  font: inherit;
+  color: inherit;
+  font-family: inherit;
 }
 
+/* Input styling */
+input,
+select,
+textarea {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Buttons */
 button {
-  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 /* Links */
@@ -39,8 +61,33 @@ a {
   text-decoration: none;
 }
 
-/* Images */
-img {
-  max-width: 100%;
-  display: block;
+/* Reusable text styles */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Reusable accent */
+.accent-text {
+  color: var(--accent-primary);
+}
+
+/* Reusable page container */
+.page-container {
+  width: 100%;
+  padding: 28px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 18px;
+  }
 }

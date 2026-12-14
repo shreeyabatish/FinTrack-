@@ -1,3 +1,4 @@
+
 import React from "react";
 import "../styles/Navbar.css";
 import { useFinance } from "../context/FinanceContext.jsx";
@@ -17,13 +18,24 @@ function Navbar() {
 
   return (
     <nav className="navbar">
+
+      {/* Left Section */}
       <div className="navbar-left">
-        <h2>FinTrack</h2>
+        <h2>
+          FinTrack
+          <span className="navbar-dot">.</span>
+        </h2>
       </div>
 
+      {/* Right Section */}
       <div className="navbar-right">
+
+        {/* Login / Logout */}
         {isLoggedIn ? (
-          <button className="logout-btn" onClick={handleLogout}>
+          <button
+            className="logout-btn"
+            onClick={handleLogout}
+          >
             Logout
           </button>
         ) : (
@@ -35,16 +47,34 @@ function Navbar() {
           </button>
         )}
 
-        <button className="notification-btn">🔔</button>
+        {/* Notifications */}
+        <button
+          className="notification-btn"
+          aria-label="Notifications"
+          title="Notifications"
+        >
+          🔔
+        </button>
 
+        {/* User Profile */}
         <div className="profile">
-          <div className="profile-avatar">{avatarLetter}</div>
+
+          <div className="profile-avatar">
+            {avatarLetter}
+          </div>
 
           <div className="profile-info">
-            <span className="profile-name">{displayName}</span>
-            <span className="profile-role">Personal Account</span>
+            <span className="profile-name">
+              {displayName}
+            </span>
+
+            <span className="profile-role">
+              Personal Account
+            </span>
           </div>
+
         </div>
+
       </div>
     </nav>
   );

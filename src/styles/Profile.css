@@ -1,0 +1,347 @@
+
+/* =====================================
+   FINTRACK - PROFILE PAGE
+===================================== */
+
+.profile-page {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  padding: 34px 36px 50px;
+  box-sizing: border-box;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* HEADER */
+
+.profile-header {
+  margin-bottom: 28px;
+}
+
+.profile-page .page-label {
+  margin: 0 0 8px;
+  color: var(--accent-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.profile-header h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.profile-subtitle {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* MAIN PROFILE CARD */
+
+.profile-main-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 27px;
+  margin-bottom: 30px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    115deg,
+    #142c28,
+    #151e27 65%
+  );
+  box-shadow: var(--card-shadow);
+}
+
+.profile-avatar-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border: 2px solid rgba(52, 211, 153, 0.4);
+  border-radius: 22px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-secondary);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.profile-user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-welcome {
+  color: var(--accent-secondary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.profile-user-details h2 {
+  margin: 7px 0;
+  color: var(--text-primary);
+  font-size: 23px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.profile-user-details p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.profile-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+.profile-member-tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* SECTION HEADINGS */
+
+.profile-section-heading {
+  margin-bottom: 17px;
+}
+
+.profile-section-heading h2 {
+  margin: 0 0 5px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-section-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* STATISTICS GRID */
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.profile-stat-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--card-shadow);
+  transition: all 0.2s ease;
+}
+
+.profile-stat-card:hover {
+  transform: translateY(-3px);
+  background: var(--bg-card-hover);
+}
+
+.profile-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.profile-stat-top > span {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-secondary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.profile-stat-card > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-stat-card > small {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* INDIVIDUAL STAT COLORS */
+
+.income-stat .profile-stat-icon {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--income);
+}
+
+.expense-stat .profile-stat-icon {
+  background: rgba(251, 113, 133, 0.12);
+  color: var(--expense);
+}
+
+.transaction-stat .profile-stat-icon {
+  background: rgba(96, 165, 250, 0.12);
+  color: var(--info);
+}
+
+.balance-stat .profile-stat-card > strong {
+  color: var(--accent-secondary);
+}
+
+/* ACCOUNT INFORMATION */
+
+.profile-information-card {
+  padding: 23px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--card-shadow);
+}
+
+.profile-information-card .profile-section-heading {
+  margin-bottom: 10px;
+}
+
+.profile-info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profile-info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.profile-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--bg-secondary);
+  font-size: 17px;
+}
+
+.profile-info-row > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.profile-info-row span {
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.profile-info-row strong {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .profile-page {
+    padding: 26px 22px 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 22px 16px 35px;
+  }
+
+  .profile-header h1 {
+    font-size: 26px;
+  }
+
+  .profile-main-card {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .profile-avatar-large {
+    width: 62px;
+    height: 62px;
+    border-radius: 17px;
+    font-size: 26px;
+  }
+
+  .profile-user-details h2 {
+    font-size: 19px;
+  }
+
+  .profile-member-tag {
+    margin-left: 77px;
+  }
+
+  .profile-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .profile-stat-card {
+    padding: 18px;
+  }
+
+  .profile-information-card {
+    padding: 18px;
+  }
+}

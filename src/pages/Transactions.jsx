@@ -1,7 +1,9 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 import { useFinance } from "../context/FinanceContext.jsx";
+
 import "../styles/Transactions.css";
 import "../styles/Modal.css";
 
@@ -23,23 +25,25 @@ function Transactions() {
     category: "",
     amount: "",
     type: "expense",
-    date: "",
+    date: new Date().toISOString().split("T")[0],
   });
 
   // Search and filter transactions
-  const filteredTransactions = transactions.filter((transaction) => {
-    const title = transaction.title || "";
-    const category = transaction.category || "";
+  const filteredTransactions = (transactions || []).filter(
+    (transaction) => {
+      const title = transaction.title || "";
+      const category = transaction.category || "";
 
-    const matchesSearch =
-      title.toLowerCase().includes(search.toLowerCase()) ||
-      category.toLowerCase().includes(search.toLowerCase());
+      const matchesSearch =
+        title.toLowerCase().includes(search.toLowerCase()) ||
+        category.toLowerCase().includes(search.toLowerCase());
 
-    const matchesFilter =
-      filter === "all" || transaction.type === filter;
+      const matchesFilter =
+        filter === "all" || transaction.type === filter;
 
-    return matchesSearch && matchesFilter;
-  });
+      return matchesSearch && matchesFilter;
+    }
+  );
 
   // Handle form input changes
   function handleChange(e) {
@@ -49,6 +53,17 @@ function Transactions() {
       ...previous,
       [name]: value,
     }));
+  }
+
+  // Reset form
+  function resetForm() {
+    setFormData({
+      title: "",
+      category: "",
+      amount: "",
+      type: "expense",
+      date: new Date().toISOString().split("T")[0],
+    });
   }
 
   // Add a transaction
@@ -61,14 +76,14 @@ function Transactions() {
       !formData.amount ||
       !formData.date
     ) {
-      alert("Please fill all fields.");
+      toast.error("Please fill all fields.");
       return;
     }
 
     const amount = Number(formData.amount);
 
     if (!Number.isFinite(amount) || amount <= 0) {
-      alert("Please enter an amount greater than 0.");
+      toast.error("Please enter an amount greater than 0.");
       return;
     }
 
@@ -84,19 +99,14 @@ function Transactions() {
         email: user?.email || user?.accountEmail || "",
       });
 
-      setFormData({
-        title: "",
-        category: "",
-        amount: "",
-        type: "expense",
-        date: "",
-      });
-
+      resetForm();
       setShowModal(false);
-      alert("Transaction added successfully.");
+
+      toast.success("Transaction added successfully!");
     } catch (error) {
       console.error("Unable to add transaction:", error);
-      alert(
+
+      toast.error(
         error.response?.data?.error ||
           error.message ||
           "Could not add transaction. Please try again."
@@ -109,7 +119,10 @@ function Transactions() {
   // Delete a transaction
   async function handleDelete(id) {
     if (!id) {
-      alert("Transaction ID is missing. Please refresh the page and try again.");
+      toast.error(
+        "Transaction ID is missing. Please refresh the page and try again."
+      );
+
       console.error("Transaction has no id or _id.");
       return;
     }
@@ -120,16 +133,18 @@ function Transactions() {
 
     try {
       await deleteTransaction(id);
-      alert("Transaction deleted successfully.");
+
+      toast.success("Transaction deleted successfully!");
     } catch (error) {
       console.error(
         "Deleting transaction failed:",
         error.response?.data || error.message
       );
 
-      alert(
+      toast.error(
         error.response?.data?.error ||
-          "Could not delete transaction. Check the browser console for details."
+          error.message ||
+          "Could not delete transaction. Please try again."
       );
     }
   }
@@ -148,11 +163,20 @@ function Transactions() {
       return "—";
     }
 
-    return date.toLocaleDateString();
+    return date.toLocaleDateString("en-IN");
+  }
+
+  // Format transaction amount
+  function formatAmount(amount) {
+    return Number(amount || 0).toLocaleString("en-IN", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    });
   }
 
   return (
     <div className="transactions-page">
+      {/* HEADER */}
       <div className="transactions-header">
         <div>
           <h1>Transactions</h1>
@@ -168,6 +192,7 @@ function Transactions() {
         </button>
       </div>
 
+      {/* SEARCH AND FILTER */}
       <div className="transactions-controls">
         <input
           type="text"
@@ -188,10 +213,12 @@ function Transactions() {
         </select>
       </div>
 
+      {/* TRANSACTION LIST */}
       <div className="transactions-list">
         {filteredTransactions.length === 0 ? (
           <div className="no-transactions">
             <h3>No transactions found</h3>
+
             <p>
               {search || filter !== "all"
                 ? "Try changing your search or filter."
@@ -202,15 +229,17 @@ function Transactions() {
           filteredTransactions
             .slice()
             .reverse()
-            .map((transaction) => {
-              // MongoDB commonly returns _id rather than id.
+            .map((transaction, index) => {
               const transactionId =
                 transaction.id || transaction._id;
 
               return (
                 <div
                   className="transaction-row"
-                  key={transactionId}
+                  key={
+                    transactionId ||
+                    `${transaction.title}-${transaction.date}-${index}`
+                  }
                 >
                   <div className="transaction-info">
                     <Link
@@ -223,6 +252,9 @@ function Transactions() {
                       onClick={(e) => {
                         if (!transactionId) {
                           e.preventDefault();
+                          toast.error(
+                            "Transaction ID is unavailable."
+                          );
                         }
                       }}
                     >
@@ -233,6 +265,7 @@ function Transactions() {
                       <span>
                         {transaction.category || "Uncategorized"}
                       </span>
+
                       <span>{formatDate(transaction)}</span>
                     </div>
                   </div>
@@ -245,11 +278,8 @@ function Transactions() {
                           : "expense"
                       }`}
                     >
-                      {transaction.type === "income" ? "+" : "-"}
-                      ₹
-                      {Number(transaction.amount || 0).toLocaleString(
-                        "en-IN"
-                      )}
+                      {transaction.type === "income" ? "+" : "-"}₹
+                      {formatAmount(transaction.amount)}
                     </span>
 
                     <button
@@ -270,6 +300,7 @@ function Transactions() {
         )}
       </div>
 
+      {/* ADD TRANSACTION MODAL */}
       {showModal && (
         <div
           className="modal-overlay"

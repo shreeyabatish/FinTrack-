@@ -1,8 +1,9 @@
-
+console.log("🔥 THIS SERVER.JS FILE IS RUNNING");
 const express = require("express");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 const cors = require("cors");
+
 
 dotenv.config();
 
@@ -47,6 +48,8 @@ const transactionRoutes = require("./routes/transaction");
 const goalRoutes = require("./routes/goal");
 const budgetRoutes = require("./routes/budget");
 const rewardsRoutes = require("./routes/rewards");
+const chatRoutes = require("./routes/chatRoutes");
+console.log("✅ Chat routes file loaded");
 
 // =========================
 // REGISTER ROUTES
@@ -57,6 +60,7 @@ app.use("/api/transactions", transactionRoutes);
 app.use("/api/goals", goalRoutes);
 app.use("/api/budgets", budgetRoutes);
 app.use("/api/rewards", rewardsRoutes);
+app.use("/api/chat", chatRoutes);
 
 // =========================
 // HEALTH CHECK

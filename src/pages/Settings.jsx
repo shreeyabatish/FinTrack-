@@ -4,11 +4,15 @@ import "../styles/Settings.css";
 import { useFinance } from "../context/FinanceContext.jsx";
 
 function Settings() {
-  const { user, updateProfile } = useFinance();
+  const {
+    user,
+    updateProfile,
+    currency,
+    updateCurrency,
+  } = useFinance();
 
   const [notifications, setNotifications] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
-  const [currency, setCurrency] = useState("INR");
   const [saved, setSaved] = useState(false);
 
   // Edit profile state
@@ -21,6 +25,7 @@ function Settings() {
   const displayName = user?.name || user?.email || "Guest";
   const avatarLetter = displayName.charAt(0).toUpperCase();
 
+  // Load saved preferences
   useEffect(() => {
     try {
       const settings = JSON.parse(
@@ -30,14 +35,16 @@ function Settings() {
       if (settings) {
         setNotifications(settings.notifications ?? true);
         setDarkMode(settings.darkMode ?? false);
-        setCurrency(settings.currency || "INR");
+
+        // Sync saved currency with FinanceContext
+        updateCurrency(settings.currency || "INR");
       }
     } catch (error) {
       console.error("Could not load settings:", error);
     }
   }, []);
 
-  // Keep the edit form synchronized with the logged-in user
+  // Keep edit form synchronized with logged-in user
   useEffect(() => {
     setEditName(user?.name || "");
     setEditEmail(user?.email || "");
@@ -74,21 +81,36 @@ function Settings() {
     }
   };
 
+  // Save all preferences
   const saveSettings = () => {
     localStorage.setItem(
       "finstack_settings",
-      JSON.stringify({ notifications, darkMode, currency })
+      JSON.stringify({
+        notifications,
+        darkMode,
+        currency,
+      })
     );
 
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   };
 
+  // Reset preferences
   const resetSettings = () => {
     setNotifications(true);
     setDarkMode(false);
-    setCurrency("INR");
-    localStorage.removeItem("finstack_settings");
+    updateCurrency("INR");
+
+    localStorage.setItem(
+      "finstack_settings",
+      JSON.stringify({
+        notifications: true,
+        darkMode: false,
+        currency: "INR",
+      })
+    );
+
     setSaved(false);
   };
 
@@ -151,7 +173,7 @@ function Settings() {
                 gap: 14,
                 marginTop: 20,
                 paddingTop: 20,
-                borderTop: "1px solid #e5e7eb",
+                borderTop: "1px solid #26343D",
               }}
             >
               <div>
@@ -238,7 +260,7 @@ function Settings() {
 
             <select
               value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
+              onChange={(e) => updateCurrency(e.target.value)}
             >
               <option value="INR">₹ INR — Indian Rupee</option>
               <option value="USD">$ USD — US Dollar</option>
