@@ -4,7 +4,7 @@ import "../styles/Navbar.css";
 import { useFinance } from "../context/FinanceContext.jsx";
 import { useNavigate } from "react-router-dom";
 
-function Navbar() {
+function Navbar({ onMenuClick }) {
   const { isLoggedIn, user, logoutUser } = useFinance();
   const navigate = useNavigate();
 
@@ -21,6 +21,14 @@ function Navbar() {
 
       {/* Left Section */}
       <div className="navbar-left">
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          onClick={onMenuClick}
+          aria-label="Toggle navigation menu"
+        >
+          ☰
+        </button>
         <h2>
           FinTrack
           <span className="navbar-dot">.</span>

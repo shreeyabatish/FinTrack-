@@ -4,14 +4,14 @@ import { NavLink } from "react-router-dom";
 import "../styles/Sidebar.css";
 import { useFinance } from "../context/FinanceContext.jsx";
 
-function Sidebar() {
+function Sidebar({ isOpen = false, onClose }) {
   const { user } = useFinance();
 
   const displayName = user?.name || user?.email || "Guest";
   const avatarLetter = displayName.charAt(0).toUpperCase();
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? "open" : ""}`}>
 
       {/* Logo */}
       <div className="sidebar-logo">
@@ -20,7 +20,7 @@ function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="sidebar-nav">
+      <nav className="sidebar-nav" onClick={() => onClose && onClose()}>
 
         <NavLink
           to="/"

@@ -48,6 +48,34 @@
   background: var(--bg-primary);
 }
 
+:root.light-mode {
+  /* Background colors */
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F1F5F9;
+
+  /* Accent colors */
+  --accent-primary: #10B981;
+  --accent-secondary: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+
+  /* Status colors */
+  --income: #059669;
+  --expense: #E11D48;
+  --warning: #D97706;
+  --info: #2563EB;
+
+  /* Text colors */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Borders and shadows */
+  --border-color: #E2E8F0;
+  --card-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
 /* Universal reset */
 * {
   box-sizing: border-box;

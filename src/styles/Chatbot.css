@@ -42,8 +42,8 @@
   bottom: 76px;
   display: flex;
   flex-direction: column;
-  width: 370px;
-  height: 490px;
+  width: min(370px, calc(100vw - 32px));
+  height: min(490px, calc(100dvh - 110px));
   overflow: hidden;
   border: 1px solid var(--border-color);
   border-radius: 18px;

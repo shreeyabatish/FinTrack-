@@ -12,7 +12,7 @@ function Settings() {
   } = useFinance();
 
   const [notifications, setNotifications] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
   const [saved, setSaved] = useState(false);
 
   // Edit profile state
@@ -34,7 +34,9 @@ function Settings() {
 
       if (settings) {
         setNotifications(settings.notifications ?? true);
-        setDarkMode(settings.darkMode ?? false);
+        const isLight = settings.lightMode ?? false;
+        setLightMode(isLight);
+        document.documentElement.classList.toggle("light-mode", isLight);
 
         // Sync saved currency with FinanceContext
         updateCurrency(settings.currency || "INR");
@@ -87,7 +89,7 @@ function Settings() {
       "finstack_settings",
       JSON.stringify({
         notifications,
-        darkMode,
+        lightMode,
         currency,
       })
     );
@@ -99,14 +101,15 @@ function Settings() {
   // Reset preferences
   const resetSettings = () => {
     setNotifications(true);
-    setDarkMode(false);
+    setLightMode(false);
+    document.documentElement.classList.remove("light-mode");
     updateCurrency("INR");
 
     localStorage.setItem(
       "finstack_settings",
       JSON.stringify({
         notifications: true,
-        darkMode: false,
+        lightMode: false,
         currency: "INR",
       })
     );
@@ -115,7 +118,7 @@ function Settings() {
   };
 
   return (
-    <div className={`settings-page ${darkMode ? "settings-dark" : ""}`}>
+    <div className="settings-page">
       <div className="settings-header">
         <div>
           <p className="settings-label">PREFERENCES</p>
@@ -288,16 +291,31 @@ function Settings() {
 
           <div className="setting-row">
             <div className="setting-info">
-              <strong>Dark Mode</strong>
-              <span>Use a darker appearance for the application</span>
+              <strong>Light Mode</strong>
+              <span>Use a lighter appearance for the application</span>
             </div>
 
             <button
               type="button"
-              aria-label="Toggle dark mode"
-              aria-pressed={darkMode}
-              className={`toggle ${darkMode ? "active" : ""}`}
-              onClick={() => setDarkMode(!darkMode)}
+              aria-label="Toggle light mode"
+              aria-pressed={lightMode}
+              className={`toggle ${lightMode ? "active" : ""}`}
+              onClick={() => {
+                const next = !lightMode;
+                setLightMode(next);
+                document.documentElement.classList.toggle("light-mode", next);
+                try {
+                  const existing = JSON.parse(
+                    localStorage.getItem("finstack_settings") || "{}"
+                  );
+                  localStorage.setItem(
+                    "finstack_settings",
+                    JSON.stringify({ ...existing, lightMode: next })
+                  );
+                } catch {
+                  // Ignore storage errors
+                }
+              }}
             >
               <span />
             </button>
